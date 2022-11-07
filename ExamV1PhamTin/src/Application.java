@@ -59,25 +59,29 @@ public class Application extends JFrame {
 		});
 		rdbtnCercle.setBackground(Color.LIGHT_GRAY);
 		buttonGroup.add(rdbtnCercle);
-		rdbtnCercle.setBounds(43, 86, 109, 23);
+		rdbtnCercle.setBounds(43, 86, 68, 23);
 		contentPane.add(rdbtnCercle);
 		
 		rdbtnCarre = new JRadioButton("Carré");
 		rdbtnCarre.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if(rdbtnCarre.isSelected()) {
-					dessin_Animation.setForme(true);
+					
 				}
 			}
 		});
 		rdbtnCarre.setBackground(Color.LIGHT_GRAY);
 		buttonGroup.add(rdbtnCarre);
 		rdbtnCarre.setSelected(true);
-		rdbtnCarre.setBounds(43, 133, 109, 23);
+		rdbtnCarre.setBounds(43, 133, 68, 23);
 		contentPane.add(rdbtnCarre);
 		
 		dessin_Animation = new Dessin_Animation();
-		dessin_Animation.setBounds(168, 11, 547, 212);
+		dessin_Animation.setBounds(117, 11, 640, 229);
 		contentPane.add(dessin_Animation);
+		
+		Dessin_Animation dessin_Animation_duplique = new Dessin_Animation();
+		dessin_Animation_duplique.setBounds(10, 251, 747, 163);
+		contentPane.add(dessin_Animation_duplique);
 	}
 }

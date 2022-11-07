@@ -2,6 +2,7 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Rectangle2D;
 
@@ -68,7 +69,7 @@ public class Dessin_Animation extends JPanel implements Runnable {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
 		
-		g2d.drawString(, , );
+
 
 		if (nbClics >= 1) {
 			g2d.drawLine(x1_Ligne1, y1_Ligne1, x2_Ligne1, y2_Ligne1);
@@ -90,6 +91,12 @@ public class Dessin_Animation extends JPanel implements Runnable {
 		if (nbClics >= 3) {
 			demarrer();
 		}
+		
+		AffineTransform mat = new AffineTransform();
+		mat.rotate(Math.toRadians(-90));
+		g2d.setColor(Color.black);
+		g2d.setTransform(mat);
+		g2d.drawString("Examen pratique", -getHeight() - 10, getWidth() + 165);
 	}
 
 	@Override
