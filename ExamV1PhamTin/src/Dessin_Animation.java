@@ -103,19 +103,18 @@ public class Dessin_Animation extends JPanel implements Runnable {
 	public void run() {
 		while (enCoursDAnimation) {
 			xForme += DEPLACEMENT;
-			System.out.println("Allo");
 
-			if (xForme > x2_Ligne1) {
+			if (xForme >= x2_Ligne1) {
 				enCoursDAnimation = false;
 			}
-			repaint();
+		
 
 			try {
 				Thread.sleep(TEMPS_SLEEP);
 			} catch (InterruptedException e) {
 				System.out.println("Processus interrompu!");
 			}
-
+			repaint();
 		}
 
 	}

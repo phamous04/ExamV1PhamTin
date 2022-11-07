@@ -19,6 +19,7 @@ public class Application extends JFrame {
 	private Dessin_Animation dessin_Animation;
 	private JRadioButton rdbtnCercle;
 	private JRadioButton rdbtnCarre;
+	private Dessin_Animation dessin_Animation_duplique;
 
 	/**
 	 * Launch the application.
@@ -49,11 +50,13 @@ public class Application extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
+		
 		rdbtnCercle = new JRadioButton("Cercle");
 		rdbtnCercle.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if(rdbtnCercle.isSelected()) {
 					dessin_Animation.setForme(false);
+					dessin_Animation_duplique.setForme(false);
 				}
 			}
 		});
@@ -66,7 +69,8 @@ public class Application extends JFrame {
 		rdbtnCarre.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if(rdbtnCarre.isSelected()) {
-					
+					dessin_Animation.setForme(true);
+					dessin_Animation_duplique.setForme(true);
 				}
 			}
 		});
@@ -80,7 +84,7 @@ public class Application extends JFrame {
 		dessin_Animation.setBounds(117, 11, 640, 229);
 		contentPane.add(dessin_Animation);
 		
-		Dessin_Animation dessin_Animation_duplique = new Dessin_Animation();
+		dessin_Animation_duplique = new Dessin_Animation();
 		dessin_Animation_duplique.setBounds(10, 251, 747, 163);
 		contentPane.add(dessin_Animation_duplique);
 	}
