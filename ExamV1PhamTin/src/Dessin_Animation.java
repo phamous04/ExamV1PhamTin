@@ -27,6 +27,8 @@ public class Dessin_Animation extends JPanel implements Runnable {
 	private int y1_Ligne2 = 0;
 	private int y2_Ligne2 = 0;
 
+	private boolean cercle = false;
+
 	/**
 	 * Create the panel.
 	 */
@@ -34,23 +36,22 @@ public class Dessin_Animation extends JPanel implements Runnable {
 		addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				
-				if(e.getButton() == MouseEvent.BUTTON1) {
-					nbClics = nbClics +1;
-					if(nbClics == 4) {
+
+				if (e.getButton() == MouseEvent.BUTTON1) {
+					nbClics = nbClics + 1;
+					if (nbClics == 4) {
 						nbClics = 0;
 					}
 				}
-
+if(nbClics == 1) {
 				x2_Ligne1 = e.getX();
 				y1_Ligne1 = e.getY();
 				y2_Ligne1 = e.getY();
-				
-				
+
 				x1_Ligne2 = e.getX();
 				x2_Ligne2 = e.getX();
 				y2_Ligne2 = e.getY();
-				
+}
 				repaint();
 
 			}
@@ -62,24 +63,36 @@ public class Dessin_Animation extends JPanel implements Runnable {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
 
-		if(nbClics == 1) {
-		g2d.drawLine(x1_Ligne1, y1_Ligne1, x2_Ligne1, y2_Ligne1);
-		g2d.drawLine(x1_Ligne2, getHeight(), x2_Ligne2, y2_Ligne2);
+		if (nbClics >= 1) {
+			g2d.drawLine(x1_Ligne1, y1_Ligne1, x2_Ligne1, y2_Ligne1);
+			g2d.drawLine(x1_Ligne2, getHeight(), x2_Ligne2, y2_Ligne2);
 		}
-		
-		Ellipse2D.Double cercle = new Ellipse2D.Double(x1_Ligne1, y1_Ligne1-TAILLE, TAILLE, TAILLE);
-		g2d.setColor(Color.BLUE);
-		g2d.fill(cercle);
-		
-		Rectangle2D.Double carre = new Rectangle2D.Double(x1_Ligne1, y1_Ligne1-TAILLE, TAILLE, TAILLE);
-		
-		
+
+		if (nbClics >= 2) {
+			if (cercle = true) {
+				Ellipse2D.Double cercle = new Ellipse2D.Double(x1_Ligne1, y1_Ligne1 - TAILLE, TAILLE, TAILLE);
+				g2d.setColor(Color.BLUE);
+				g2d.fill(cercle);
+			} else {
+				Rectangle2D.Double carre = new Rectangle2D.Double(x1_Ligne1, y1_Ligne1 - TAILLE, TAILLE, TAILLE);
+				g2d.setColor(Color.red);
+				g2d.fill(carre);
+			}
+		}
+		if(nbClics >= 3) {
+			
+		}
 	}
 
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
 
+	}
+
+	public void setCercle(boolean cercle) {
+		this.cercle = cercle;
+		repaint();
 	}
 
 }

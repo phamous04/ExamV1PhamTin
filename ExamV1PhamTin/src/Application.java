@@ -7,11 +7,18 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
 import java.awt.Color;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.event.ChangeListener;
+import javax.swing.event.ChangeEvent;
 
 public class Application extends JFrame {
 
 	private JPanel contentPane;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
+	private Dessin_Animation dessin_Animation;
+	private JRadioButton rdbtnCercle;
+	private JRadioButton rdbtnCarre;
 
 	/**
 	 * Launch the application.
@@ -42,20 +49,34 @@ public class Application extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		JRadioButton rdbtnCercle = new JRadioButton("Cercle");
+		rdbtnCercle = new JRadioButton("Cercle");
+		rdbtnCercle.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if(rdbtnCercle.isSelected()) {
+					dessin_Animation.setCercle(true);
+				}
+			}
+		});
 		rdbtnCercle.setBackground(Color.LIGHT_GRAY);
 		buttonGroup.add(rdbtnCercle);
 		rdbtnCercle.setBounds(43, 86, 109, 23);
 		contentPane.add(rdbtnCercle);
 		
-		JRadioButton rdbtnCarre = new JRadioButton("Carré");
+		rdbtnCarre = new JRadioButton("Carré");
+		rdbtnCarre.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if(rdbtnCarre.isSelected()) {
+					dessin_Animation.setCercle(false);
+				}
+			}
+		});
 		rdbtnCarre.setBackground(Color.LIGHT_GRAY);
 		buttonGroup.add(rdbtnCarre);
 		rdbtnCarre.setSelected(true);
 		rdbtnCarre.setBounds(43, 133, 109, 23);
 		contentPane.add(rdbtnCarre);
 		
-		Dessin_Animation dessin_Animation = new Dessin_Animation();
+		dessin_Animation = new Dessin_Animation();
 		dessin_Animation.setBounds(168, 11, 547, 212);
 		contentPane.add(dessin_Animation);
 	}
