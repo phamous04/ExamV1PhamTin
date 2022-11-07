@@ -1,6 +1,9 @@
+import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
+import java.awt.geom.Ellipse2D;
+import java.awt.geom.Rectangle2D;
 
 import javax.swing.JPanel;
 import java.awt.event.MouseAdapter;
@@ -59,8 +62,17 @@ public class Dessin_Animation extends JPanel implements Runnable {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
 
+		if(nbClics == 1) {
 		g2d.drawLine(x1_Ligne1, y1_Ligne1, x2_Ligne1, y2_Ligne1);
 		g2d.drawLine(x1_Ligne2, getHeight(), x2_Ligne2, y2_Ligne2);
+		}
+		
+		Ellipse2D.Double cercle = new Ellipse2D.Double(x1_Ligne1, y1_Ligne1-TAILLE, TAILLE, TAILLE);
+		g2d.setColor(Color.BLUE);
+		g2d.fill(cercle);
+		
+		Rectangle2D.Double carre = new Rectangle2D.Double(x1_Ligne1, y1_Ligne1-TAILLE, TAILLE, TAILLE);
+		
 		
 	}
 
