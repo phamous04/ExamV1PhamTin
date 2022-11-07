@@ -29,7 +29,7 @@ public class Dessin_Animation extends JPanel implements Runnable {
 
 	private boolean carre = true;
 
-	private int xForme;
+	private double xForme;
 
 	/**
 	 * Create the panel.
@@ -45,6 +45,7 @@ public class Dessin_Animation extends JPanel implements Runnable {
 					nbClics = nbClics + 1;
 					if (nbClics == 4) {
 						nbClics = 0;
+						enCoursDAnimation = false;
 					}
 				}
 				if (nbClics == 1) {
@@ -66,6 +67,8 @@ public class Dessin_Animation extends JPanel implements Runnable {
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
+		
+		g2d.drawString(, , );
 
 		if (nbClics >= 1) {
 			g2d.drawLine(x1_Ligne1, y1_Ligne1, x2_Ligne1, y2_Ligne1);
@@ -75,11 +78,11 @@ public class Dessin_Animation extends JPanel implements Runnable {
 		if (nbClics >= 2) {
 			xForme = x1_Ligne1;
 			if (carre) {
-				Rectangle2D.Double carre = new Rectangle2D.Double(x1_Ligne1, y1_Ligne1 - TAILLE, TAILLE, TAILLE);
+				Rectangle2D.Double carre = new Rectangle2D.Double(xForme, y1_Ligne1 - TAILLE, TAILLE, TAILLE);
 				g2d.setColor(Color.red);
 				g2d.fill(carre);
 			} else {
-				Ellipse2D.Double cercle = new Ellipse2D.Double(x1_Ligne1, y1_Ligne1 - TAILLE, TAILLE, TAILLE);
+				Ellipse2D.Double cercle = new Ellipse2D.Double(xForme, y1_Ligne1 - TAILLE, TAILLE, TAILLE);
 				g2d.setColor(Color.BLUE);
 				g2d.fill(cercle);
 			}
@@ -101,7 +104,7 @@ public class Dessin_Animation extends JPanel implements Runnable {
 			repaint();
 
 			try {
-				Thread.sleep(30);
+				Thread.sleep(TEMPS_SLEEP);
 			} catch (InterruptedException e) {
 				System.out.println("Processus interrompu!");
 			}
