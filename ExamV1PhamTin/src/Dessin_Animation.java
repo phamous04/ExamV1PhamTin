@@ -27,7 +27,9 @@ public class Dessin_Animation extends JPanel implements Runnable {
 	private int y1_Ligne2 = 0;
 	private int y2_Ligne2 = 0;
 
-	private boolean cercle = false;
+	private boolean carre = true;
+
+	private int xForme;
 
 	/**
 	 * Create the panel.
@@ -43,15 +45,15 @@ public class Dessin_Animation extends JPanel implements Runnable {
 						nbClics = 0;
 					}
 				}
-if(nbClics == 1) {
-				x2_Ligne1 = e.getX();
-				y1_Ligne1 = e.getY();
-				y2_Ligne1 = e.getY();
+				if (nbClics == 1) {
+					x2_Ligne1 = e.getX();
+					y1_Ligne1 = e.getY();
+					y2_Ligne1 = e.getY();
 
-				x1_Ligne2 = e.getX();
-				x2_Ligne2 = e.getX();
-				y2_Ligne2 = e.getY();
-}
+					x1_Ligne2 = e.getX();
+					x2_Ligne2 = e.getX();
+					y2_Ligne2 = e.getY();
+				}
 				repaint();
 
 			}
@@ -69,29 +71,52 @@ if(nbClics == 1) {
 		}
 
 		if (nbClics >= 2) {
-			if (cercle = true) {
-				Ellipse2D.Double cercle = new Ellipse2D.Double(x1_Ligne1, y1_Ligne1 - TAILLE, TAILLE, TAILLE);
-				g2d.setColor(Color.BLUE);
-				g2d.fill(cercle);
-			} else {
+			xForme = x1_Ligne1;
+			if (carre) {
 				Rectangle2D.Double carre = new Rectangle2D.Double(x1_Ligne1, y1_Ligne1 - TAILLE, TAILLE, TAILLE);
 				g2d.setColor(Color.red);
 				g2d.fill(carre);
+			} else {
+				Ellipse2D.Double cercle = new Ellipse2D.Double(x1_Ligne1, y1_Ligne1 - TAILLE, TAILLE, TAILLE);
+				g2d.setColor(Color.BLUE);
+				g2d.fill(cercle);
 			}
 		}
-		if(nbClics >= 3) {
-			
+		if (nbClics >= 3) {
+			enCoursDAnimation = true;
 		}
 	}
 
 	@Override
 	public void run() {
-		// TODO Auto-generated method stub
+		while (enCoursDAnimation) {
+			xForme += DEPLACEMENT;
+
+			if (xForme > x2_Ligne1) {
+				enCoursDAnimation = false;
+			}
+			repaint();
+
+			try {
+				Thread.sleep(30);
+			} catch (InterruptedException e) {
+				System.out.println("Processus interrompu!");
+			}
+
+		}
 
 	}
 
-	public void setCercle(boolean cercle) {
-		this.cercle = cercle;
+	public void demarrer() {
+		if (!enCoursDAnimation) {
+			Thread processusAnim = new Thread(this);
+			processusAnim.start();
+			enCoursDAnimation = true;
+		}
+	}
+
+	public void setForme(boolean carre) {
+		this.carre = carre;
 		repaint();
 	}
 

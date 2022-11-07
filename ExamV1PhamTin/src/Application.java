@@ -53,7 +53,7 @@ public class Application extends JFrame {
 		rdbtnCercle.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if(rdbtnCercle.isSelected()) {
-					dessin_Animation.setCercle(true);
+					dessin_Animation.setForme(false);
 				}
 			}
 		});
@@ -66,7 +66,7 @@ public class Application extends JFrame {
 		rdbtnCarre.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if(rdbtnCarre.isSelected()) {
-					dessin_Animation.setCercle(false);
+					dessin_Animation.setForme(true);
 				}
 			}
 		});
