@@ -35,6 +35,8 @@ public class Dessin_Animation extends JPanel implements Runnable {
 	 * Create the panel.
 	 */
 	public Dessin_Animation() {
+		
+		
 		addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
@@ -83,7 +85,7 @@ public class Dessin_Animation extends JPanel implements Runnable {
 			}
 		}
 		if (nbClics >= 3) {
-			enCoursDAnimation = true;
+			demarrer();
 		}
 	}
 
@@ -91,6 +93,7 @@ public class Dessin_Animation extends JPanel implements Runnable {
 	public void run() {
 		while (enCoursDAnimation) {
 			xForme += DEPLACEMENT;
+			System.out.println("Allo");
 
 			if (xForme > x2_Ligne1) {
 				enCoursDAnimation = false;
@@ -114,10 +117,11 @@ public class Dessin_Animation extends JPanel implements Runnable {
 			enCoursDAnimation = true;
 		}
 	}
-
 	public void setForme(boolean carre) {
 		this.carre = carre;
 		repaint();
 	}
+	
+	
 
 }
