@@ -96,7 +96,7 @@ public class Dessin_Animation extends JPanel implements Runnable {
 		mat.rotate(Math.toRadians(-90));
 		g2d.setColor(Color.black);
 		g2d.setTransform(mat);
-		g2d.drawString("Examen pratique", -getHeight() - 10, getWidth() + 165);
+		g2d.drawString("Examen pratique", -getHeight() - 10, getWidth() + 115);
 	}
 
 	@Override
