@@ -3,34 +3,71 @@ import java.awt.Graphics2D;
 import java.awt.event.MouseEvent;
 
 import javax.swing.JPanel;
+import java.awt.event.MouseAdapter;
 
-public class Dessin_Animation extends JPanel implements Runnable{
-	
+public class Dessin_Animation extends JPanel implements Runnable {
+
 	private final double TAILLE = 50;
 	private final double DEPLACEMENT = 7.2;
 	private final long TEMPS_SLEEP = 45;
-	
+
 	private boolean enCoursDAnimation = false;
-	
+	private int nbClics = 0;
+
+	private int x1_Ligne1 = 0;
+	private int x2_Ligne1 = 0;
+	private int y1_Ligne1 = 0;
+	private int y2_Ligne1 = 0;
+
+	private int x1_Ligne2 = 0;
+	private int x2_Ligne2 = 0;
+	private int y1_Ligne2 = 0;
+	private int y2_Ligne2 = 0;
 
 	/**
 	 * Create the panel.
 	 */
 	public Dessin_Animation() {
+		addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				
+				if(e.getButton() == MouseEvent.BUTTON1) {
+					nbClics = nbClics +1;
+					if(nbClics == 4) {
+						nbClics = 0;
+					}
+				}
+
+				x2_Ligne1 = e.getX();
+				y1_Ligne1 = e.getY();
+				y2_Ligne1 = e.getY();
+				
+				
+				x1_Ligne2 = e.getX();
+				x2_Ligne2 = e.getX();
+				y2_Ligne2 = e.getY();
+				
+				repaint();
+
+			}
+		});
 
 	}
-	
+
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
+
+		g2d.drawLine(x1_Ligne1, y1_Ligne1, x2_Ligne1, y2_Ligne1);
+		g2d.drawLine(x1_Ligne2, getHeight(), x2_Ligne2, y2_Ligne2);
 		
-		g2d.drawLine(, , , );;
 	}
 
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 }

@@ -6,6 +6,7 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
+import java.awt.Color;
 
 public class Application extends JFrame {
 
@@ -36,16 +37,19 @@ public class Application extends JFrame {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 783, 464);
 		contentPane = new JPanel();
+		contentPane.setBackground(Color.LIGHT_GRAY);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
 		JRadioButton rdbtnCercle = new JRadioButton("Cercle");
+		rdbtnCercle.setBackground(Color.LIGHT_GRAY);
 		buttonGroup.add(rdbtnCercle);
 		rdbtnCercle.setBounds(43, 86, 109, 23);
 		contentPane.add(rdbtnCercle);
 		
 		JRadioButton rdbtnCarre = new JRadioButton("Carré");
+		rdbtnCarre.setBackground(Color.LIGHT_GRAY);
 		buttonGroup.add(rdbtnCarre);
 		rdbtnCarre.setSelected(true);
 		rdbtnCarre.setBounds(43, 133, 109, 23);
